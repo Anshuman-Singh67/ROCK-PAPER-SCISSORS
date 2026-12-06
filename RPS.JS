@@ -1,16 +1,34 @@
-const userScore = 0
-const compScore = 0
+let userScore = 0
+let compScore = 0
 
+userS = document.querySelector("#user-score")
+compS = document.querySelector("#comp-score")
 choices = document.querySelectorAll(".choice")
+msg = document.querySelector("#msg")
+msg_box = document.querySelector(".msg")
 
 const Draw_game = ()=>{
     console.log("THE GAME IS A DRAW")
+    msg.innerHTML = "<b>DRAW !!</b>"
+    msg_box.style.backgroundColor = "#005f73"
+    msg.style.color = "white"
 } 
 const winner = (userWin) =>{
     if (userWin ===true){
         console.log(`YOU WIN `)
+        msg.innerHTML = "<B>YOU WIN</B>"
+        userScore ++
+        userS.innerText = userScore
+        msg_box.style.backgroundColor = "#ccd5ae"
+        msg.style.color = "#22223b"
+
     } else {
         console.log("YOU LOOSE")
+        msg.innerHTML = "<B>YOU LOOSE<B/>"
+        compScore ++
+        compS.innerText = compScore
+        msg_box.style.backgroundColor = "#9e2a2b"
+        msg.style.color = "white"
     }
 }
 const gen_comp_choice = () => {
@@ -42,10 +60,10 @@ const play_game = (UserChoice) => {
 
         };
 
-        choices.forEach(choice => {
-            const UserChoice = choice.getAttribute("id");
+choices.forEach(choice => {
+    const UserChoice = choice.getAttribute("id");
 
-            choice.addEventListener("click", () => {
-                play_game(UserChoice);
-            });
-        })
+    choice.addEventListener("click", () => {
+    play_game(UserChoice);
+     });
+})
