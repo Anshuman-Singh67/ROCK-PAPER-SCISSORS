@@ -77,3 +77,27 @@ img{
 #user-score, #comp-score {
     font-size: 4rem;
 }
+.reset {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.r{
+    background-color: black;
+    color: aliceblue;
+    border-radius: 1rem;
+}
+
+#reset {
+    padding-left:2rem ;
+    padding-right: 2rem;
+    padding: 1rem;
+    width: fit-content;
+}
+
+.r:hover{
+    cursor: pointer;
+    opacity: 50%;
+}
